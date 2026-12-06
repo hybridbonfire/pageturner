@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="pageturner">
+<title>Pageturner</title>
+<style>
+/* Blue, white and black only. Greys are black at lower strength. System fonts, so the file works offline. */
+:root{--bg:#fff;--fg:#0a0a0a;--muted:#5c5c5c;--line:#e2e2e2;--soft:#f6f6f6;--blue:#1d4ed8;--blue-ink:#1d4ed8;--tint:#eef3ff;--on-blue:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--fg:#f5f5f5;--muted:#a3a3a3;--line:#262626;--soft:#0d0d0d;--blue:#3b82f6;--blue-ink:#7aa7ff;--tint:#0c1a38;--on-blue:#fff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#000;--fg:#f5f5f5;--muted:#a3a3a3;--line:#262626;--soft:#0d0d0d;--blue:#3b82f6;--blue-ink:#7aa7ff;--tint:#0c1a38;--on-blue:#fff;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:1.0625rem/1.7 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue-ink);text-underline-offset:.2em}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+[tabindex="-1"]:focus{outline:none}
+.wrap{width:min(100% - 2rem,42rem);margin-inline:auto}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8125rem;letter-spacing:-.01em}
+.muted{color:var(--muted)}
+/* header */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:.75rem;min-height:3.25rem}
+.brand{font-weight:700;letter-spacing:-.02em;text-decoration:none;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;display:flex;align-items:center;gap:.5rem}
+.brand::before{content:"";flex:none;width:.7rem;height:.7rem;background:var(--blue)}
+.prog{display:flex;align-items:center;gap:.5rem;flex:none}
+.track{width:4.5rem;height:4px;background:var(--line);border-radius:9px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--blue);width:0;transition:width .4s}
+.icon{min-width:44px;min-height:44px;border:0;background:none;cursor:pointer;border-radius:.5rem;display:inline-flex;align-items:center;justify-content:center}
+.icon:hover{background:var(--soft)}
+.scroll{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--blue);transform-origin:left;transform:scaleX(0)}
+main{padding:2.25rem 0 5rem}
+/* type */
+h1{font-size:clamp(1.9rem,6vw,2.75rem);line-height:1.08;letter-spacing:-.04em;margin:.4rem 0 1rem;font-weight:750;text-wrap:balance}
+h2{font-size:1.25rem;line-height:1.3;letter-spacing:-.02em;margin:2.25rem 0 .6rem}
+h3{font-size:1.0625rem;margin:1.75rem 0 .4rem}
+p{margin:.6rem 0 1rem}
+.lead{font-size:1.2rem;line-height:1.6;color:var(--muted);letter-spacing:-.01em}
+.crumb{display:flex;flex-wrap:wrap;gap:.35rem .75rem;color:var(--muted)}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--blue-ink)}
+ul,ol{padding-inline-start:1.3rem}
+li+li{margin-top:.35rem}
+ul li::marker{color:var(--blue)}
+strong{font-weight:650}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:.55rem 1rem;border:1px solid var(--line);border-radius:.55rem;background:var(--bg);color:var(--fg);font-weight:600;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:var(--fg)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.small{min-height:36px;padding:.3rem .7rem;font-size:.9rem;font-weight:550}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.25rem 0}
+/* home */
+.goal{display:block;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:.75rem;text-decoration:none;color:var(--fg);margin:.6rem 0}
+.goal:hover{border-color:var(--blue)}
+.goal b{display:block;font-size:1.05rem;letter-spacing:-.015em}
+.goal span{display:block;color:var(--muted);font-size:.95rem;margin-top:.15rem}
+.goal .mono{margin-top:.5rem;color:var(--blue-ink)}
+.alert{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.8rem 1rem;border:1px solid var(--fg);border-radius:.75rem;margin:1.25rem 0}
+.toc{list-style:none;padding:0;margin:0;border:1px solid var(--line);border-radius:.75rem;overflow:hidden}
+.toc li+li{margin:0;border-top:1px solid var(--line)}
+.toc a{display:grid;grid-template-columns:2rem 1fr auto auto;gap:.6rem;align-items:baseline;padding:.7rem 1rem;text-decoration:none;color:var(--fg);min-height:44px}
+.toc a:hover{background:var(--soft)}
+.toc .n,.toc .t{color:var(--muted)}
+.dot{width:.6rem;height:.6rem;border-radius:50%;border:1.5px solid var(--line);align-self:center}
+.dot.done{background:var(--blue);border-color:var(--blue)}
+.dot.missed{background:var(--fg);border-color:var(--fg);border-radius:1px;transform:rotate(45deg)}
+.part{margin:1.75rem 0 .5rem;text-transform:uppercase;letter-spacing:.06em;font-size:.75rem;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-top:2rem}
+/* section */
+.case{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:.6rem;padding:1rem 1.1rem;margin:1.25rem 0;background:var(--bg)}
+.case .label{color:var(--blue-ink)}
+.case p.q{font-weight:600;font-size:1.1rem;line-height:1.5;margin:.35rem 0 .9rem}
+.choices{display:grid;gap:.5rem}
+.choices button{text-align:left;min-height:44px;padding:.65rem .85rem;border:1px solid var(--line);border-radius:.55rem;background:var(--bg);cursor:pointer;line-height:1.45}
+.choices button:hover{border-color:var(--fg)}
+.choices button.right{background:var(--tint);border-color:var(--blue)}
+.choices button.wrong{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.feedback{margin:.85rem 0 0;font-weight:500}
+.feedback b{font-weight:700}
+.takeaway{border-left:4px solid var(--blue);padding:.2rem 0 .2rem 1rem;margin:1.25rem 0}
+.takeaway p{font-size:1.2rem;line-height:1.45;font-weight:650;letter-spacing:-.015em;margin:.2rem 0}
+details{margin:1.25rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:650;color:var(--blue-ink)}
+details[open]>summary{margin-bottom:.25rem}
+.note{background:var(--tint);border-radius:.6rem;padding:.8rem 1rem;margin:1.25rem 0}
+.note p{margin:.2rem 0}
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-left:2.4rem;margin:.9rem 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.1rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--fg);color:var(--bg);font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps b{display:block}
+.table{overflow-x:auto;border:1px solid var(--line);border-radius:.6rem;margin:1.25rem 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem;line-height:1.5}
+th,td{text-align:left;padding:.55rem .75rem;vertical-align:top;border-top:1px solid var(--line)}
+th{background:var(--soft);border-top:0;font-weight:650}
+.do{border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.1rem;margin:1.5rem 0}
+.do .label{color:var(--blue-ink)}
+textarea{width:100%;min-height:9rem;padding:.7rem .8rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg);line-height:1.55;resize:vertical}
+textarea:focus{outline:2px solid var(--blue);outline-offset:0}
+.source{color:var(--muted);margin-top:1.5rem}
+.endmark{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:2rem;color:var(--muted)}
+.pager{display:grid;gap:.6rem;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+@media (min-width:560px){.pager{grid-template-columns:1fr 1fr}.pager .next{grid-column:2;text-align:right}}
+.pager a{display:block;padding:.8rem 1rem;border:1px solid var(--line);border-radius:.6rem;text-decoration:none;color:var(--fg)}
+.pager a:hover{border-color:var(--blue)}
+.pager small{display:block;color:var(--muted)}
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted var(--blue);text-underline-offset:.22em;text-decoration-thickness:2px}
+.pop{position:absolute;z-index:30;width:min(20rem,calc(100vw - 2rem));background:var(--bg);border:1px solid var(--fg);border-radius:.6rem;padding:.75rem .9rem;font-size:.95rem;line-height:1.55;box-shadow:0 12px 32px -12px rgba(0,0,0,.35)}
+.pop b{display:block}
+.gl dt{font-weight:700;margin-top:1rem}
+.gl dd{margin:.15rem 0 0}
+input[type=search]{width:100%;min-height:44px;padding:.5rem .8rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg)}
+.drop{border:2px dashed var(--line);border-radius:.75rem;padding:1rem;margin:1rem 0}
+.drop.over{border-color:var(--blue);background:var(--tint)}
+.errors{border:1px solid var(--fg);border-radius:.6rem;padding:.75rem 1rem;margin:1rem 0}
+.errors li{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.bar,.pager,.row,.endmark{display:none}details>*{display:block}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="#/" id="brand">Pageturner</a>
+  <div class="prog" id="prog" hidden><span class="mono muted" id="progText"></span><div class="track"><i id="progFill"></i></div></div>
+  <button class="icon" id="themeBtn" type="button" aria-label="Switch light or dark">◐</button>
+</div><div class="scroll" id="scroll"></div></header>
+<main><div class="wrap" id="app" tabindex="-1"></div></main>
+<div class="pop" id="pop" role="dialog" hidden></div>
+<script type="application/json" id="guide-data">{"title":"Customer Interviews That Tell the Truth","subtitle":"Run interviews that predict what people will do, not what they say to be nice.","intro":"Seven short sections, about 15 minutes in total. Most of them open with a call you make before reading. Dotted words open a definition.","source":"Based on: Customer Interviews That Tell the Truth (demo handbook, source.md)","paths":[{"id":"first-interview","title":"Run my first interview this week","description":"Plan, write questions and run the call.","sections":["why-interviews-mislead","decide-what-to-learn","ask-about-the-past","run-the-call"]},{"id":"make-sense-of-notes","title":"Make sense of interviews I already did","description":"Separate evidence from politeness and reach a decision.","sections":["why-interviews-mislead","notes-you-can-trust","notes-to-decision"]}],"glossary":[{"term":"Weak signal","definition":"Something people say that costs them nothing and predicts little: a compliment, a promise about the future, or a feature wish."},{"term":"Strong signal","definition":"Evidence from the past or a commitment that costs the person time, money or reputation."},{"term":"Hypothetical question","definition":"A question about an imagined future, such as \"Would you use...?\". People answer as the person they wish they were."},{"term":"Leading question","definition":"A question that suggests the answer you hope to hear, such as \"Isn't it frustrating when...?\"."},{"term":"Segment","definition":"A group of people who share the problem and context you are deciding about, such as small clinics."},{"term":"Workaround","definition":"What people do today to cope with the problem. It is your real competition."},{"term":"Commitment","definition":"A small step that costs the person something, such as an introduction, a second meeting, or sharing real data."}],"sections":[{"id":"why-interviews-mislead","part":"Before the call","title":"Why interviews mislead you","takeaway":"Compliments, promises and feature wishes predict little; past behaviour and costly commitments predict a lot.","source":"Handbook, Why interviews mislead","case":{"question":"After your pitch, a clinic manager says: \"Great idea, I'd definitely use that.\" What did you learn?","choices":[{"text":"They will probably buy it.","feedback":"A promise about the future costs nothing to make. People describe the person they wish they were, not what they will do."},{"text":"Very little. It is a polite reaction to a pitch.","feedback":"Right. A compliment plus a hypothetical promise is the weakest evidence you can collect."},{"text":"The idea is validated for this segment.","feedback":"One polite answer validates nothing. You need past behaviour or a real commitment."}],"answer":1},"blocks":[{"type":"p","text":"People are polite. When you describe your idea, they look for something kind to say. When you ask if they would use it, they picture a better version of themselves with more time and money."},{"type":"table","headers":["Signal","Example","Worth"],"rows":[["Compliment","\"That's a great idea.\"","Noise"],["Hypothetical promise","\"I'd definitely use that.\"","Noise"],["Feature wish","\"It should export to Excel.\"","A clue to dig into, not a requirement"],["Past story","\"Last Sunday I spent three hours on the rota.\"","Strong evidence"],["Costly commitment","\"Let me introduce you to our head of operations.\"","Strong evidence"]]},{"type":"p","text":"Treat [[weak signal|Weak signal]]s as noise until something concrete backs them up. Go looking for [[strong signal|Strong signal]]s: stories about the last time the problem happened, money already spent, and commitments."}],"action":"Look at your last interview notes. Circle every compliment and promise, and count what is left.","minutes":2},{"id":"decide-what-to-learn","part":"Before the call","title":"Decide what you need to learn","takeaway":"Start from the decision the interviews must inform, then talk to five to eight people in one segment.","source":"Handbook, Decide what you need to learn","case":{"question":"You have time for 15 interviews. Which plan teaches you more?","choices":[{"text":"15 people across clinics, hospitals and pharmacies, to cover the market.","feedback":"Spread across three groups, you get five scattered stories each and no clear pattern."},{"text":"8 people in small clinics now, and decide on the next segment after.","feedback":"Right. Several stories from one segment show a pattern you can act on."}],"answer":1},"blocks":[{"type":"p","text":"\"Learn about our users\" is not a decision. \"Decide whether small clinics or large hospitals feel the scheduling problem more\" is."},{"type":"steps","items":[{"title":"Write the decision","text":"One sentence: what will you decide after these interviews?"},{"title":"List your three biggest unknowns","text":"Phrase them as things you want to learn, not questions you will ask. For example: how often do schedulers redo the rota?"},{"title":"Pick one segment","text":"Choose five to eight people who match the [[segment]] the decision is about."}]}],"worksheet":{"prompt":"Write your interview plan.","template":"Decision I need to make:\n\nThree unknowns:\n1.\n2.\n3.\n\nSegment (who, how many):\n"},"minutes":1},{"id":"ask-about-the-past","part":"During the call","title":"Ask about the past, not the future","takeaway":"Ask for the story of the last time the problem happened; stories are hard to fake and easy to check.","source":"Handbook, Write questions about the past","case":{"question":"Which question will get you the most reliable answer?","choices":[{"text":"Would you use an app that builds the rota for you?","feedback":"A [[hypothetical question]]. They answer about an imagined future."},{"text":"Isn't it frustrating to redo the rota every week?","feedback":"A [[leading question]]. It tells them the answer you want."},{"text":"Tell me about the last time you had to rebuild the rota.","feedback":"Right. It asks for a specific past event, so you get details: when, who, what they tried, how long it took."},{"text":"What if a tool rebuilt the rota automatically?","feedback":"A pitch dressed as a question. You are selling, and they are being polite."}],"answer":2},"blocks":[{"type":"p","text":"Specific past events produce stories with details you can compare across people. Opinions about the future do not."},{"type":"p","text":"A useful pattern is to walk the problem backwards in time:"},{"type":"list","ordered":true,"items":["What happened last time?","What did you do about it?","What did that cost you in time or money?","What have you tried before?"]},{"type":"note","label":"Avoid","text":"Hypotheticals, leading questions, and pitches disguised as questions. Each one invites a polite answer instead of a true one."}],"worksheet":{"prompt":"Rewrite three questions you planned to ask so they ask about a specific past event.","template":"Before: \nAfter: \n\nBefore: \nAfter: \n\nBefore: \nAfter: \n"},"minutes":2},{"id":"run-the-call","part":"During the call","title":"Listen, dig, and ask for a commitment","takeaway":"Let them talk 80% of the time, dig into vague answers, skip the demo, and end by asking for something that costs them a little.","source":"Handbook, Run the conversation","case":{"question":"A scheduler says the rota problem is \"really important\". What is the best next question?","choices":[{"text":"Great, would you pay for a tool that fixes it?","feedback":"Back to a hypothetical. Their answer will be optimistic."},{"text":"What have you already done about it?","feedback":"Right. If they have tried nothing, the problem may not hurt enough to pay for. If they built a spreadsheet, you have found real pain."},{"text":"Let me show you our prototype.","feedback":"A demo turns discovery into design feedback, and you stop learning about their world."}],"answer":1},"blocks":[{"type":"p","text":"Open by saying you are learning, not selling, and that unflattering answers help most. Then mostly listen."},{"type":"list","items":["When an answer is vague, ask \"Can you walk me through that?\" or \"When was the last time?\".","When something sounds important, ask what they have already done about it.","Do not demo your product in a discovery call."]},{"type":"p","text":"End with a [[commitment]]: an introduction to a colleague, a second call with their manager, or a look at their current spreadsheet. A real problem earns a small yes."}],"action":"Write down the commitment you will ask for at the end of your next interview.","minutes":2},{"id":"notes-you-can-trust","part":"After the call","title":"Take notes you can trust","takeaway":"Record what people did and said in their words, keep your interpretations separate, and debrief within an hour.","source":"Handbook, Take notes you can trust","case":{"question":"Which note is evidence?","choices":[{"text":"Loves our idea, very engaged.","feedback":"That is your interpretation of their mood. It cannot be checked or compared."},{"text":"Rebuilds the rota every Sunday, about 3 hours, uses two spreadsheets and WhatsApp.","feedback":"Right. It records behaviour, frequency, cost and their current [[workaround]]."}],"answer":1},"blocks":[{"type":"p","text":"Mark quotes and interpretations differently, for example by putting your own thoughts in brackets."},{"type":"p","text":"When you can, bring a second person: one asks, one writes. Within an hour of each call, spend ten minutes listing the facts you heard and the questions that changed."}],"action":"Rewrite one note from a past interview so it records behaviour instead of mood.","minutes":1},{"id":"notes-to-decision","part":"After the call","title":"Turn notes into a decision","takeaway":"Put the facts side by side, look at frequency, cost, workarounds and commitments, then make the decision you planned.","source":"Handbook, Turn notes into a decision","case":{"question":"Six of eight people described the problem, but nobody accepted a follow-up call. What do you conclude?","choices":[{"text":"The problem is real and urgent. Start building.","feedback":"People recognise the problem, but not one took a small costly step. That is a warning sign."},{"text":"The problem exists but may not hurt enough. Find out what they spend on it today before deciding.","feedback":"Right. Name the fact that would change your mind, and design the next calls to find it."}],"answer":1},"blocks":[{"type":"p","text":"Make a table with one row per person and one column per unknown. Patterns show quickly when facts sit side by side."},{"type":"table","headers":["Look at","Why it matters"],"rows":[["How often the problem happens and what each time costs","Frequency times cost is the size of the pain"],["What people use and spend today","The existing workaround is your real competition"],["Who said yes to a commitment","The clearest sign the problem is worth paying to solve"]]},{"type":"p","text":"If the evidence is mixed, say so. Name the one fact that would change your mind and plan the next five calls to find it."}],"worksheet":{"prompt":"Write your decision.","template":"We decided:\n\nBecause (facts, not opinions):\n-\n-\n\nWhat would change our mind:\n"},"minutes":2},{"id":"common-mistakes","part":"After the call","title":"Five mistakes to avoid","takeaway":"Most bad interview research comes from talking to the wrong people, counting compliments, or never making the decision.","source":"Handbook, Common mistakes","blocks":[{"type":"list","items":["Interviewing friends and colleagues, who are the most polite people you know.","Counting compliments as validation.","Asking everyone different questions, so answers cannot be compared.","Talking to many segments at once and finding no pattern.","Stopping at \"interesting\" without making the decision you planned."]}],"action":"Pick the mistake you are most likely to make, and write one rule for your next round that prevents it.","minutes":1}]}</script>
+<script>
+(function(){
+"use strict";
+var SHELL = "<!doctype html>\n" + document.documentElement.outerHTML;
+var $ = function(s, el){ return (el || document).querySelector(s); };
+var $$ = function(s, el){ return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+var app = $("#app"), pop = $("#pop");
+
+/* ---------- validation (mirrors scripts/build.py) ---------- */
+var ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/, TERM = /\[\[([^\]|]+?)(?:\|([^\]]+?))?\]\]/g;
+function strings(v, out){ out = out || []; if (typeof v === "string") out.push(v); else if (Array.isArray(v)) v.forEach(function(x){ strings(x, out); }); else if (v && typeof v === "object") Object.keys(v).forEach(function(k){ strings(v[k], out); }); return out; }
+function validate(g){
+  var e = [];
+  function text(where, v, optional){ if (optional && v === undefined) return; if (typeof v !== "string" || !v.trim()) e.push(where + ": needs non-empty text"); }
+  if (!g || typeof g !== "object" || Array.isArray(g)) return ["guide: must be a JSON object"];
+  text("title", g.title); ["subtitle", "intro", "source"].forEach(function(k){ text(k, g[k], true); });
+  var terms = {};
+  (Array.isArray(g.glossary) ? g.glossary : []).forEach(function(t, i){
+    if (!t || typeof t !== "object") return e.push("glossary[" + i + "]: must be an object");
+    text("glossary[" + i + "].term", t.term); text("glossary[" + i + "].definition", t.definition);
+    var k = String(t.term || "").trim().toLowerCase(); if (terms[k]) e.push("glossary[" + i + "].term: duplicate term"); terms[k] = 1;
+  });
+  if (!Array.isArray(g.sections) || !g.sections.length) { e.push("sections: needs at least one section"); return e; }
+  var ids = {};
+  g.sections.forEach(function(s, i){
+    var w = "sections[" + i + "]";
+    if (!s || typeof s !== "object") return e.push(w + ": must be an object");
+    if (typeof s.id !== "string" || !ID.test(s.id)) e.push(w + ".id: use lowercase letters, digits and single hyphens");
+    else if (ids[s.id]) e.push(w + ".id: duplicate id " + s.id); else ids[s.id] = 1;
+    text(w + ".title", s.title); text(w + ".takeaway", s.takeaway);
+    ["part", "action", "source"].forEach(function(k){ text(w + "." + k, s[k], true); });
+    if (!Array.isArray(s.blocks)) e.push(w + ".blocks: must be a list (it can be empty)");
+    (s.blocks || []).forEach(function(b, j){
+      var bw = w + ".blocks[" + j + "]";
+      if (!b || ["p", "heading", "list", "table", "steps", "note"].indexOf(b.type) < 0) return e.push(bw + ".type: use p, heading, list, table, steps or note");
+      if (b.type === "p" || b.type === "heading" || b.type === "note") text(bw + ".text", b.text);
+      if (b.type === "list" && (!Array.isArray(b.items) || !b.items.length)) e.push(bw + ".items: needs at least one item");
+      if (b.type === "steps" && (!Array.isArray(b.items) || !b.items.length || b.items.some(function(x){ return !x || !x.title || !x.text; }))) e.push(bw + ".items: each step needs title and text");
+      if (b.type === "table") {
+        if (!Array.isArray(b.headers) || !b.headers.length || !Array.isArray(b.rows) || !b.rows.length) e.push(bw + ": a table needs headers and rows");
+        else b.rows.forEach(function(r, k){ if (!Array.isArray(r) || r.length !== b.headers.length) e.push(bw + ".rows[" + k + "]: needs exactly " + b.headers.length + " cells"); });
+      }
+    });
+    if (s.case !== undefined) {
+      var c = s.case, cw = w + ".case";
+      if (!c || typeof c !== "object") e.push(cw + ": must be an object");
+      else {
+        text(cw + ".question", c.question);
+        if (!Array.isArray(c.choices) || c.choices.length < 2) e.push(cw + ".choices: needs at least two choices");
+        else {
+          c.choices.forEach(function(ch, k){ if (!ch) return e.push(cw + ".choices[" + k + "]: must be an object"); text(cw + ".choices[" + k + "].text", ch.text); text(cw + ".choices[" + k + "].feedback", ch.feedback); });
+          if (!Number.isInteger(c.answer) || c.answer < 0 || c.answer >= c.choices.length) e.push(cw + ".answer: must be the 0-based index of the right choice");
+        }
+      }
+    }
+    if (s.worksheet !== undefined) { if (!s.worksheet || typeof s.worksheet !== "object") e.push(w + ".worksheet: must be an object"); else { text(w + ".worksheet.prompt", s.worksheet.prompt); text(w + ".worksheet.template", s.worksheet.template, true); } }
+    strings(s).forEach(function(t){ t.replace(TERM, function(m, a, b){ var k = (b || a).trim().toLowerCase(); if (!terms[k]) e.push(w + ": [[" + k + "]] is not in the glossary"); return m; }); });
+  });
+  (Array.isArray(g.paths) ? g.paths : []).forEach(function(p, i){
+    var w = "paths[" + i + "]";
+    if (!p || typeof p.id !== "string" || !ID.test(p.id)) e.push(w + ".id: needs an id of lowercase letters, digits and hyphens");
+    text(w + ".title", p && p.title);
+    if (!p || !Array.isArray(p.sections) || !p.sections.length) e.push(w + ".sections: list at least one section id");
+    else p.sections.forEach(function(id){ if (!ids[id]) e.push(w + ".sections: unknown section id " + id); });
+  });
+  return e;
+}
+
+/* ---------- boot: embedded guide or loader ---------- */
+var raw = $("#guide-data").textContent.trim(), G = null;
+if (raw && raw !== "__GUIDE" + "_DATA__") { try { G = JSON.parse(raw); } catch (err) { G = null; } }
+var themeKey = "pageturner:theme";
+try { var th = localStorage.getItem(themeKey); if (th) document.documentElement.setAttribute("data-theme", th); } catch (err) {}
+$("#themeBtn").addEventListener("click", function(){
+  var cur = document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  var next = cur === "dark" ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next);
+  try { localStorage.setItem(themeKey, next); } catch (err) {}
+});
+if (G && !validate(G).length) start(G, false); else loader(G ? validate(G) : null);
+
+function esc(s){ return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+function loader(errors){
+  document.title = "Pageturner reader";
+  app.innerHTML = '<p class="mono muted">Pageturner reader</p><h1>Open a guide</h1>' +
+    '<p class="lead">Paste the guide JSON your AI assistant wrote, or drop a .json file. Everything stays in this browser.</p>' +
+    (errors ? '<div class="errors"><b>The embedded guide has problems:</b><ul>' + errors.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" : "") +
+    '<div class="drop" id="drop"><textarea id="paste" aria-label="Guide JSON" placeholder="{ &quot;title&quot;: &quot;…&quot;, &quot;sections&quot;: [ … ] }"></textarea>' +
+    '<div class="row"><button class="btn primary" id="open" type="button">Open guide</button><label class="btn">Choose file<input id="file" type="file" accept=".json,application/json" hidden></label></div></div><div id="err"></div>' +
+    '<p class="muted">Format: see <span class="mono">references/guide-format.md</span> in the pageturner skill.</p>';
+  function tryOpen(text){
+    var g, errs;
+    try { g = JSON.parse(text); } catch (err) { errs = ["Not valid JSON: " + err.message]; }
+    if (!errs) errs = validate(g);
+    if (errs.length) { $("#err").innerHTML = '<div class="errors" role="alert"><b>' + errs.length + ' problem(s):</b><ul>' + errs.slice(0, 30).map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>"; return; }
+    start(g, true);
+  }
+  $("#open").addEventListener("click", function(){ tryOpen($("#paste").value); });
+  $("#file").addEventListener("change", function(ev){ var f = ev.target.files[0]; if (f) f.text().then(tryOpen); });
+  var drop = $("#drop");
+  drop.addEventListener("dragover", function(ev){ ev.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", function(){ drop.classList.remove("over"); });
+  drop.addEventListener("drop", function(ev){ ev.preventDefault(); drop.classList.remove("over"); var f = ev.dataTransfer.files[0]; if (f) f.text().then(tryOpen); });
+}
+
+/* ---------- the reader ---------- */
+function start(g, fromPaste){
+  var S = g.sections, byId = {}, GL = {};
+  S.forEach(function(s, i){ s._i = i; byId[s.id] = s; if (!s.minutes) s.minutes = Math.max(1, Math.ceil(strings(s).join(" ").split(/\s+/).length / 200)); });
+  (g.glossary || []).forEach(function(t){ GL[t.term.trim().toLowerCase()] = t; });
+  var PATHS = g.paths || [];
+  var hasSheets = S.some(function(s){ return s.worksheet; });
+
+  /* state, per guide on this device */
+  var h = 2166136261, sig = g.title + "|" + S.map(function(s){ return s.id; }).join(",");
+  for (var i = 0; i < sig.length; i++) { h ^= sig.charCodeAt(i); h = Math.imul(h, 16777619); }
+  var KEY = "pageturner:" + (h >>> 0).toString(36);
+  var st = { done: {}, cases: {}, notes: {}, pos: {}, last: null, path: null };
+  try { var saved = JSON.parse(localStorage.getItem(KEY)); if (saved) Object.keys(st).forEach(function(k){ if (saved[k] !== undefined) st[k] = saved[k]; }); } catch (err) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (err) {} }
+
+  document.title = g.title;
+  $("#brand").textContent = g.title;
+  $("#prog").hidden = false;
+
+  function inline(s){
+    var t = esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*(?!\s)(.+?)\*/g, "$1<em>$2</em>");
+    return t.replace(/\[\[([^\]|]+?)(?:\|([^\]]+?))?\]\]/g, function(m, a, b){ var k = (b || a).trim().toLowerCase(); return GL[k] ? '<button type="button" class="term" data-term="' + esc(k) + '">' + a + "</button>" : a; });
+  }
+  function blocks(list){
+    return list.map(function(b){
+      if (b.type === "p") return "<p>" + inline(b.text) + "</p>";
+      if (b.type === "heading") return "<h3>" + inline(b.text) + "</h3>";
+      if (b.type === "note") return '<div class="note">' + (b.label ? '<p class="mono">' + inline(b.label) + "</p>" : "") + "<p>" + inline(b.text) + "</p></div>";
+      if (b.type === "list") { var tag = b.ordered ? "ol" : "ul"; return "<" + tag + ">" + b.items.map(function(x){ return "<li>" + inline(x) + "</li>"; }).join("") + "</" + tag + ">"; }
+      if (b.type === "steps") return '<ol class="steps">' + b.items.map(function(x){ return "<li><b>" + inline(x.title) + "</b>" + inline(x.text) + "</li>"; }).join("") + "</ol>";
+      if (b.type === "table") return '<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr>' + b.headers.map(function(x){ return '<th scope="col">' + inline(x) + "</th>"; }).join("") + "</tr></thead><tbody>" + b.rows.map(function(r){ return "<tr>" + r.map(function(x){ return "<td>" + inline(x) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
+      return "";
+    }).join("");
+  }
+  function order(){ var p = PATHS.filter(function(x){ return x.id === st.path; })[0]; return p ? p.sections.map(function(id){ return byId[id]; }) : S; }
+  function activePath(){ return PATHS.filter(function(x){ return x.id === st.path; })[0] || null; }
+  function progress(){
+    var list = order(), n = list.filter(function(s){ return st.done[s.id]; }).length;
+    $("#progText").textContent = n + "/" + list.length;
+    $("#progFill").style.width = (list.length ? n / list.length * 100 : 0) + "%";
+    $("#prog").title = (activePath() ? activePath().title + ": " : "") + n + " of " + list.length + " sections done";
+  }
+  function missed(){ return S.filter(function(s){ return st.cases[s.id] === "missed"; }); }
+  function firstCase(){ return S.filter(function(s){ return s.case; })[0]; }
+  function nextUnfinished(list){ return list.filter(function(s){ return !st.done[s.id]; })[0] || list[0]; }
+
+  /* ---------- pages ---------- */
+  function home(){
+    var last = st.last && byId[st.last], fc = firstCase(), m = missed(), html = "";
+    html += (g.source ? '<p class="mono muted">' + inline(g.source) + "</p>" : "") + "<h1>" + inline(g.title) + "</h1>";
+    if (g.subtitle) html += '<p class="lead">' + inline(g.subtitle) + "</p>";
+    html += '<div class="row">';
+    if (last) html += '<a class="btn primary" href="#/s/' + last.id + '">Continue · ' + esc(last.title) + "</a>";
+    else if (fc) html += '<a class="btn primary" href="#/s/' + fc.id + '">Try a 2-minute case</a>';
+    else html += '<a class="btn primary" href="#/s/' + S[0].id + '">Start reading</a>';
+    html += '<a class="btn" href="#contents">Browse sections</a></div>';
+    if (g.intro) html += "<p>" + inline(g.intro) + "</p>";
+    if (m.length) html += '<div class="alert"><span><b>' + m.length + " question" + (m.length > 1 ? "s" : "") + "</b> to try again</span><a class=\"btn small\" href=\"#/review\">Review</a></div>";
+    if (PATHS.length) {
+      html += "<h2>What do you want to do?</h2>";
+      html += PATHS.map(function(p){
+        var list = p.sections.map(function(id){ return byId[id]; }), mins = list.reduce(function(a, s){ return a + s.minutes; }, 0), d = list.filter(function(s){ return st.done[s.id]; }).length;
+        return '<a class="goal" href="#/path/' + p.id + '"><b>' + inline(p.title) + "</b>" + (p.description ? "<span>" + inline(p.description) + "</span>" : "") + '<div class="mono">' + list.length + " sections · " + mins + " min" + (d ? " · " + d + " done" : "") + (st.path === p.id ? " · current" : "") + "</div></a>";
+      }).join("");
+      if (st.path) html += '<p><a href="#/path/all">Read everything in order instead</a></p>';
+    }
+    html += '<h2 id="contents" tabindex="-1">Sections</h2>';
+    var part = null;
+    html += S.map(function(s, i){
+      var head = "";
+      if (s.part && s.part !== part) { head = (part === null ? "" : "</ol>") + '<p class="part">' + inline(s.part) + '</p><ol class="toc">'; part = s.part; }
+      else if (i === 0) head = '<ol class="toc">';
+      var state = st.cases[s.id] === "missed" ? "missed" : st.done[s.id] ? "done" : "";
+      return head + '<li><a href="#/s/' + s.id + '"><span class="n mono">' + (i + 1) + "</span><span>" + inline(s.title) + '</span><span class="t mono">' + s.minutes + ' min</span><span class="dot ' + state + '" title="' + (state || "not read") + '"></span></a></li>';
+    }).join("") + "</ol>";
+    html += '<div class="links"><a href="#/takeaways">All takeaways</a>' + (g.glossary && g.glossary.length ? '<a href="#/glossary">Glossary</a>' : "") + (hasSheets ? '<a href="#/notes">My notes</a>' : "") + (fromPaste ? '<button class="btn small" id="saveHtml" type="button">Save as HTML</button>' : "") + "</div>";
+    app.innerHTML = html;
+    if (fromPaste) $("#saveHtml").addEventListener("click", saveHtml);
+  }
+
+  function section(s){
+    var list = order(), idx = list.indexOf(s), path = activePath();
+    if (idx < 0) { list = S; idx = s._i; path = null; }
+    var html = '<p class="crumb mono"><a href="#/">' + (path ? esc(path.title) : "Contents") + "</a><span>" + (idx + 1) + " of " + list.length + "</span>" + (s.part ? "<span>" + inline(s.part) + "</span>" : "") + "<span>" + s.minutes + " min</span></p>";
+    html += "<h1 tabindex=\"-1\">" + inline(s.title) + "</h1>";
+    var take = '<div class="takeaway"><p class="mono muted">Takeaway</p><p>' + inline(s.takeaway) + "</p></div>";
+    var body = s.blocks.length ? blocks(s.blocks) : "";
+    if (s.case) {
+      html += '<div class="case"><p class="mono label">Make a call</p><p class="q">' + inline(s.case.question) + '</p><div class="choices">' +
+        s.case.choices.map(function(c, k){ return '<button type="button" data-k="' + k + '">' + inline(c.text) + "</button>"; }).join("") +
+        '</div><p class="feedback" role="status" aria-live="polite"></p><p><button type="button" class="btn small" id="skip">Show me the answer</button></p></div>';
+      html += '<div id="after" hidden>' + take + (body ? '<details id="why"><summary>Show the reasoning</summary>' + body + "</details>" : "") + "</div>";
+    } else {
+      html += take + body;
+    }
+    if (s.action) html += '<div class="do"><p class="mono label">Try it yourself</p><p>' + inline(s.action) + "</p></div>";
+    if (s.worksheet) html += '<div class="do"><p class="mono label">Your turn</p><p>' + inline(s.worksheet.prompt) + '</p><textarea id="sheet" aria-label="Your answer"></textarea><div class="row" style="margin:.6rem 0 0"><button class="btn small" type="button" id="copySheet">Copy</button><span class="mono muted" id="sheetState" style="align-self:center">Saved on this device</span></div></div>';
+    if (s.source) html += '<p class="source mono">Source · ' + inline(s.source) + "</p>";
+    html += '<div class="endmark mono" id="end"><span id="endText"></span><button class="btn small" type="button" id="toggleDone"></button></div>';
+    var prev = list[idx - 1], next = list[idx + 1];
+    html += '<nav class="pager" aria-label="Sections">' + (prev ? '<a class="prev" href="#/s/' + prev.id + '"><small>← Previous</small>' + inline(prev.title) + "</a>" : "<span></span>") +
+      (next ? '<a class="next" href="#/s/' + next.id + '"><small>Next →</small>' + inline(next.title) + "</a>" : '<a class="next" href="#/"><small>Done</small>' + (path ? "Back to goals" : "Back to contents") + "</a>") + "</nav>";
+    app.innerHTML = html;
+
+    var answered = false, endSeen = false;
+    engaged = false;
+    if (s.case) {
+      var fb = $(".feedback");
+      function reveal(){ $("#after").hidden = false; $("#skip").hidden = true; }
+      $$(".choices button").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var k = +btn.getAttribute("data-k"), right = k === s.case.answer;
+          $$(".choices button").forEach(function(b){ b.classList.remove("right", "wrong"); });
+          btn.classList.add(right ? "right" : "wrong");
+          fb.innerHTML = "<b>" + (right ? "Right. " : "Not quite. ") + "</b>" + inline(s.case.choices[k].feedback) + (right ? "" : " Try another option.");
+          if (!answered) { st.cases[s.id] = right ? "right" : "missed"; answered = true; save(); }
+          else if (right && st.cases[s.id] === "missed" && fromReview) { st.cases[s.id] = "right"; save(); }
+          if (right) reveal();
+          checkDone();
+        });
+      });
+      var fromReview = sessionFlag === "review";
+      $("#skip").addEventListener("click", function(){ if (!answered) { st.cases[s.id] = "missed"; answered = true; save(); } reveal(); fb.innerHTML = "<b>Answer: </b>" + inline(s.case.choices[s.case.answer].text) + ". " + inline(s.case.choices[s.case.answer].feedback); });
+    }
+    if (s.worksheet) {
+      var ta = $("#sheet"); ta.value = st.notes[s.id] != null ? st.notes[s.id] : (s.worksheet.template || "");
+      var timer; ta.addEventListener("input", function(){ clearTimeout(timer); $("#sheetState").textContent = "Saving…"; timer = setTimeout(function(){ st.notes[s.id] = ta.value; save(); $("#sheetState").textContent = "Saved on this device"; }, 300); });
+      $("#copySheet").addEventListener("click", function(){ copy(ta.value, $("#copySheet")); });
+    }
+    function paintDone(){ $("#endText").textContent = st.done[s.id] ? "Done" : s.case && !answered ? "Answer the question to finish" : "Not done yet"; $("#toggleDone").textContent = st.done[s.id] ? "Mark as not done" : "Mark done"; progress(); }
+    /* Auto-complete only after the reader engaged (scrolled or clicked), reached the end, and answered any case. */
+    function checkDone(){ if (!st.done[s.id] && engaged && endSeen && (!s.case || answered)) { st.done[s.id] = 1; save(); } paintDone(); }
+    checkSection = checkDone;
+    $("#toggleDone").addEventListener("click", function(){ if (st.done[s.id]) delete st.done[s.id]; else st.done[s.id] = 1; save(); paintDone(); });
+    paintDone();
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(es){ endSeen = es.some(function(x){ return x.isIntersecting; }); checkDone(); }, { threshold: 1 }).observe($("#end"));
+    }
+    st.last = s.id; save();
+  }
+
+  function takeaways(){
+    app.innerHTML = '<p class="crumb mono"><a href="#/">Contents</a></p><h1>All takeaways</h1><p class="lead">The whole guide in ' + S.length + " lines.</p><ol>" + S.map(function(s){ return '<li><a href="#/s/' + s.id + '">' + inline(s.title) + "</a><br>" + inline(s.takeaway) + "</li>"; }).join("") + "</ol>";
+  }
+  function glossary(){
+    var terms = (g.glossary || []).slice().sort(function(a, b){ return a.term.localeCompare(b.term); });
+    app.innerHTML = '<p class="crumb mono"><a href="#/">Contents</a></p><h1>Glossary</h1><input type="search" id="q" placeholder="Filter terms" aria-label="Filter terms"><dl class="gl" id="gl"></dl>';
+    function draw(q){ q = (q || "").toLowerCase(); $("#gl").innerHTML = terms.filter(function(t){ return !q || (t.term + " " + t.definition).toLowerCase().indexOf(q) >= 0; }).map(function(t){ return "<dt>" + esc(t.term) + "</dt><dd>" + inline(t.definition) + "</dd>"; }).join("") || "<dd>No terms match.</dd>"; }
+    draw(""); $("#q").addEventListener("input", function(ev){ draw(ev.target.value); });
+  }
+  function notes(){
+    var withNotes = S.filter(function(s){ return s.worksheet; });
+    function md(){ return "# " + g.title + ": my notes\n\n" + withNotes.map(function(s){ return "## " + s.title + "\n\n" + (st.notes[s.id] != null ? st.notes[s.id] : "(not started)") + "\n"; }).join("\n"); }
+    app.innerHTML = '<p class="crumb mono"><a href="#/">Contents</a></p><h1>My notes</h1><p class="lead">What you wrote in each “Your turn” box. It stays on this device until you copy or download it.</p><div class="row"><button class="btn primary" id="copyAll" type="button">Copy as Markdown</button><button class="btn" id="dl" type="button">Download .md</button></div>' +
+      withNotes.map(function(s){ return "<h2><a href=\"#/s/" + s.id + "\">" + inline(s.title) + "</a></h2>" + (st.notes[s.id] ? "<p style=\"white-space:pre-wrap\">" + esc(st.notes[s.id]) + "</p>" : '<p class="muted">Not started.</p>'); }).join("");
+    $("#copyAll").addEventListener("click", function(){ copy(md(), $("#copyAll")); });
+    $("#dl").addEventListener("click", function(){ download(slug(g.title) + "-notes.md", md(), "text/markdown"); });
+  }
+  function review(){
+    var m = missed();
+    app.innerHTML = '<p class="crumb mono"><a href="#/">Contents</a></p><h1>Try these again</h1>' + (m.length ? '<p class="lead">Questions you missed the first time. Answer one right to clear it.</p><ol class="toc">' + m.map(function(s){ return '<li><a href="#/s/' + s.id + '?review"><span class="n mono">' + (s._i + 1) + "</span><span>" + inline(s.title) + '</span><span class="t mono">' + s.minutes + ' min</span><span class="dot missed"></span></a></li>'; }).join("") + "</ol>" : '<p class="lead">Nothing to review. Every question you answered, you got right.</p><p><a href="#/">Back to contents</a></p>');
+  }
+
+  /* ---------- helpers ---------- */
+  function slug(t){ return String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "guide"; }
+  function download(name, text, type){ var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+  function copy(text, btn){ var done = function(){ var old = btn.textContent; btn.textContent = "Copied"; setTimeout(function(){ btn.textContent = old; }, 1500); }; if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function(){}); }
+  function standalone(){
+    var data = JSON.stringify(g, function(k, v){ return k === "_i" ? undefined : v; }).replace(/</g, "\\u003c");
+    var open = '<script type="application/json" id="guide-data">', a = SHELL.indexOf(open), b = SHELL.indexOf("</" + "script>", a);
+    return SHELL.slice(0, a + open.length) + data + SHELL.slice(b);
+  }
+  function saveHtml(){ download(slug(g.title) + ".html", standalone(), "text/html"); }
+  window.pageturner = { validate: validate, standalone: standalone, state: function(){ return JSON.parse(JSON.stringify(st)); } };
+
+  /* ---------- glossary pop-up ---------- */
+  var popFor = null;
+  function hidePop(){ pop.hidden = true; popFor = null; }
+  document.addEventListener("click", function(ev){
+    var t = ev.target.closest && ev.target.closest(".term");
+    if (!t) { if (!ev.target.closest || !ev.target.closest(".pop")) hidePop(); return; }
+    if (popFor === t) return hidePop();
+    var d = GL[t.getAttribute("data-term")];
+    pop.innerHTML = "<b>" + esc(d.term) + "</b>" + inline(d.definition).replace(/<button[^>]*>(.*?)<\/button>/g, "$1");
+    pop.hidden = false; popFor = t;
+    var r = t.getBoundingClientRect(), w = pop.offsetWidth, x = Math.max(16, Math.min(r.left + scrollX, document.documentElement.clientWidth - w - 16));
+    var y = r.bottom + scrollY + 8; if (r.bottom + pop.offsetHeight + 16 > innerHeight && r.top > pop.offsetHeight + 16) y = r.top + scrollY - pop.offsetHeight - 8;
+    pop.style.left = x + "px"; pop.style.top = y + "px";
+  });
+
+  /* ---------- routing, resume position, keys ---------- */
+  var sessionFlag = null, current = null, posTimer, engaged = false, checkSection = null;
+  function engage(){ if (!current) return; engaged = true; if (checkSection) checkSection(); }
+  app.addEventListener("click", engage);
+  function route(){
+    hidePop();
+    var hash = location.hash.replace(/^#\/?/, ""), q = hash.split("?"), parts = q[0].split("/");
+    sessionFlag = q[1] || null;
+    current = null;
+    var resume = parts[0] === "s" && st.last === parts[1];
+    if (parts[0] === "s" && byId[parts[1]]) { current = byId[parts[1]]; section(current); }
+    else if (parts[0] === "path") { st.path = parts[1] === "all" ? null : (PATHS.some(function(p){ return p.id === parts[1]; }) ? parts[1] : null); save(); location.replace("#/s/" + nextUnfinished(order()).id); return; }
+    else if (parts[0] === "takeaways") takeaways();
+    else if (parts[0] === "glossary") glossary();
+    else if (parts[0] === "notes") notes();
+    else if (parts[0] === "review") review();
+    else if (hash === "contents") { home(); var c = $("#contents"); if (c) { c.scrollIntoView(); c.focus({ preventScroll: true }); } progress(); return; }
+    else home();
+    progress();
+    var y = current && resume && st.pos[current.id] ? st.pos[current.id] : 0;
+    window.scrollTo(0, y);
+    var h1 = $("h1", app); if (h1 && current) h1.focus({ preventScroll: true });
+  }
+  window.addEventListener("hashchange", route);
+  window.addEventListener("scroll", function(){
+    if (!pop.hidden) hidePop();
+    var max = document.documentElement.scrollHeight - innerHeight;
+    $("#scroll").style.transform = "scaleX(" + (max > 0 ? Math.min(1, scrollY / max) : 0) + ")";
+    if (current) { clearTimeout(posTimer); var id = current.id; posTimer = setTimeout(function(){ st.pos[id] = Math.round(scrollY); save(); }, 250); if (scrollY > 0) engage(); }
+  }, { passive: true });
+  document.addEventListener("keydown", function(ev){
+    if (ev.key === "Escape") hidePop();
+    if (ev.altKey || ev.ctrlKey || ev.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName)) return;
+    if (ev.key === "ArrowRight") { var n = $(".pager .next"); if (n) location.hash = n.getAttribute("href"); }
+    if (ev.key === "ArrowLeft") { var p = $(".pager .prev"); if (p) location.hash = p.getAttribute("href"); }
+  });
+  if (fromPaste) location.hash = "#/";
+  route();
+}
+})();
+</script>
+</body>
+</html>

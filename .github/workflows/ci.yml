@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Unit tests
+        run: python -m unittest discover tests -v
+      - name: Generated files match the skill
+        run: python tools/build_repo.py --check
+      - name: Demo guide is valid
+        run: python skills/pageturner/scripts/build.py examples/user-interviews/guide.json --check
+      - name: Reader works in headless Chrome
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: node tests/browser_test.mjs

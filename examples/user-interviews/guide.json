@@ -1,0 +1,200 @@
+{
+  "title": "Customer Interviews That Tell the Truth",
+  "subtitle": "Run interviews that predict what people will do, not what they say to be nice.",
+  "intro": "Seven short sections, about 15 minutes in total. Most of them open with a call you make before reading. Dotted words open a definition.",
+  "source": "Based on: Customer Interviews That Tell the Truth (demo handbook, source.md)",
+  "paths": [
+    {
+      "id": "first-interview",
+      "title": "Run my first interview this week",
+      "description": "Plan, write questions and run the call.",
+      "sections": ["why-interviews-mislead", "decide-what-to-learn", "ask-about-the-past", "run-the-call"]
+    },
+    {
+      "id": "make-sense-of-notes",
+      "title": "Make sense of interviews I already did",
+      "description": "Separate evidence from politeness and reach a decision.",
+      "sections": ["why-interviews-mislead", "notes-you-can-trust", "notes-to-decision"]
+    }
+  ],
+  "glossary": [
+    {"term": "Weak signal", "definition": "Something people say that costs them nothing and predicts little: a compliment, a promise about the future, or a feature wish."},
+    {"term": "Strong signal", "definition": "Evidence from the past or a commitment that costs the person time, money or reputation."},
+    {"term": "Hypothetical question", "definition": "A question about an imagined future, such as \"Would you use...?\". People answer as the person they wish they were."},
+    {"term": "Leading question", "definition": "A question that suggests the answer you hope to hear, such as \"Isn't it frustrating when...?\"."},
+    {"term": "Segment", "definition": "A group of people who share the problem and context you are deciding about, such as small clinics."},
+    {"term": "Workaround", "definition": "What people do today to cope with the problem. It is your real competition."},
+    {"term": "Commitment", "definition": "A small step that costs the person something, such as an introduction, a second meeting, or sharing real data."}
+  ],
+  "sections": [
+    {
+      "id": "why-interviews-mislead",
+      "part": "Before the call",
+      "title": "Why interviews mislead you",
+      "takeaway": "Compliments, promises and feature wishes predict little; past behaviour and costly commitments predict a lot.",
+      "source": "Handbook, Why interviews mislead",
+      "case": {
+        "question": "After your pitch, a clinic manager says: \"Great idea, I'd definitely use that.\" What did you learn?",
+        "choices": [
+          {"text": "They will probably buy it.", "feedback": "A promise about the future costs nothing to make. People describe the person they wish they were, not what they will do."},
+          {"text": "Very little. It is a polite reaction to a pitch.", "feedback": "Right. A compliment plus a hypothetical promise is the weakest evidence you can collect."},
+          {"text": "The idea is validated for this segment.", "feedback": "One polite answer validates nothing. You need past behaviour or a real commitment."}
+        ],
+        "answer": 1
+      },
+      "blocks": [
+        {"type": "p", "text": "People are polite. When you describe your idea, they look for something kind to say. When you ask if they would use it, they picture a better version of themselves with more time and money."},
+        {"type": "table", "headers": ["Signal", "Example", "Worth"], "rows": [
+          ["Compliment", "\"That's a great idea.\"", "Noise"],
+          ["Hypothetical promise", "\"I'd definitely use that.\"", "Noise"],
+          ["Feature wish", "\"It should export to Excel.\"", "A clue to dig into, not a requirement"],
+          ["Past story", "\"Last Sunday I spent three hours on the rota.\"", "Strong evidence"],
+          ["Costly commitment", "\"Let me introduce you to our head of operations.\"", "Strong evidence"]
+        ]},
+        {"type": "p", "text": "Treat [[weak signal|Weak signal]]s as noise until something concrete backs them up. Go looking for [[strong signal|Strong signal]]s: stories about the last time the problem happened, money already spent, and commitments."}
+      ],
+      "action": "Look at your last interview notes. Circle every compliment and promise, and count what is left."
+    },
+    {
+      "id": "decide-what-to-learn",
+      "part": "Before the call",
+      "title": "Decide what you need to learn",
+      "takeaway": "Start from the decision the interviews must inform, then talk to five to eight people in one segment.",
+      "source": "Handbook, Decide what you need to learn",
+      "case": {
+        "question": "You have time for 15 interviews. Which plan teaches you more?",
+        "choices": [
+          {"text": "15 people across clinics, hospitals and pharmacies, to cover the market.", "feedback": "Spread across three groups, you get five scattered stories each and no clear pattern."},
+          {"text": "8 people in small clinics now, and decide on the next segment after.", "feedback": "Right. Several stories from one segment show a pattern you can act on."}
+        ],
+        "answer": 1
+      },
+      "blocks": [
+        {"type": "p", "text": "\"Learn about our users\" is not a decision. \"Decide whether small clinics or large hospitals feel the scheduling problem more\" is."},
+        {"type": "steps", "items": [
+          {"title": "Write the decision", "text": "One sentence: what will you decide after these interviews?"},
+          {"title": "List your three biggest unknowns", "text": "Phrase them as things you want to learn, not questions you will ask. For example: how often do schedulers redo the rota?"},
+          {"title": "Pick one segment", "text": "Choose five to eight people who match the [[segment]] the decision is about."}
+        ]}
+      ],
+      "worksheet": {
+        "prompt": "Write your interview plan.",
+        "template": "Decision I need to make:\n\nThree unknowns:\n1.\n2.\n3.\n\nSegment (who, how many):\n"
+      }
+    },
+    {
+      "id": "ask-about-the-past",
+      "part": "During the call",
+      "title": "Ask about the past, not the future",
+      "takeaway": "Ask for the story of the last time the problem happened; stories are hard to fake and easy to check.",
+      "source": "Handbook, Write questions about the past",
+      "case": {
+        "question": "Which question will get you the most reliable answer?",
+        "choices": [
+          {"text": "Would you use an app that builds the rota for you?", "feedback": "A [[hypothetical question]]. They answer about an imagined future."},
+          {"text": "Isn't it frustrating to redo the rota every week?", "feedback": "A [[leading question]]. It tells them the answer you want."},
+          {"text": "Tell me about the last time you had to rebuild the rota.", "feedback": "Right. It asks for a specific past event, so you get details: when, who, what they tried, how long it took."},
+          {"text": "What if a tool rebuilt the rota automatically?", "feedback": "A pitch dressed as a question. You are selling, and they are being polite."}
+        ],
+        "answer": 2
+      },
+      "blocks": [
+        {"type": "p", "text": "Specific past events produce stories with details you can compare across people. Opinions about the future do not."},
+        {"type": "p", "text": "A useful pattern is to walk the problem backwards in time:"},
+        {"type": "list", "ordered": true, "items": ["What happened last time?", "What did you do about it?", "What did that cost you in time or money?", "What have you tried before?"]},
+        {"type": "note", "label": "Avoid", "text": "Hypotheticals, leading questions, and pitches disguised as questions. Each one invites a polite answer instead of a true one."}
+      ],
+      "worksheet": {
+        "prompt": "Rewrite three questions you planned to ask so they ask about a specific past event.",
+        "template": "Before: \nAfter: \n\nBefore: \nAfter: \n\nBefore: \nAfter: \n"
+      }
+    },
+    {
+      "id": "run-the-call",
+      "part": "During the call",
+      "title": "Listen, dig, and ask for a commitment",
+      "takeaway": "Let them talk 80% of the time, dig into vague answers, skip the demo, and end by asking for something that costs them a little.",
+      "source": "Handbook, Run the conversation",
+      "case": {
+        "question": "A scheduler says the rota problem is \"really important\". What is the best next question?",
+        "choices": [
+          {"text": "Great, would you pay for a tool that fixes it?", "feedback": "Back to a hypothetical. Their answer will be optimistic."},
+          {"text": "What have you already done about it?", "feedback": "Right. If they have tried nothing, the problem may not hurt enough to pay for. If they built a spreadsheet, you have found real pain."},
+          {"text": "Let me show you our prototype.", "feedback": "A demo turns discovery into design feedback, and you stop learning about their world."}
+        ],
+        "answer": 1
+      },
+      "blocks": [
+        {"type": "p", "text": "Open by saying you are learning, not selling, and that unflattering answers help most. Then mostly listen."},
+        {"type": "list", "items": ["When an answer is vague, ask \"Can you walk me through that?\" or \"When was the last time?\".", "When something sounds important, ask what they have already done about it.", "Do not demo your product in a discovery call."]},
+        {"type": "p", "text": "End with a [[commitment]]: an introduction to a colleague, a second call with their manager, or a look at their current spreadsheet. A real problem earns a small yes."}
+      ],
+      "action": "Write down the commitment you will ask for at the end of your next interview."
+    },
+    {
+      "id": "notes-you-can-trust",
+      "part": "After the call",
+      "title": "Take notes you can trust",
+      "takeaway": "Record what people did and said in their words, keep your interpretations separate, and debrief within an hour.",
+      "source": "Handbook, Take notes you can trust",
+      "case": {
+        "question": "Which note is evidence?",
+        "choices": [
+          {"text": "Loves our idea, very engaged.", "feedback": "That is your interpretation of their mood. It cannot be checked or compared."},
+          {"text": "Rebuilds the rota every Sunday, about 3 hours, uses two spreadsheets and WhatsApp.", "feedback": "Right. It records behaviour, frequency, cost and their current [[workaround]]."}
+        ],
+        "answer": 1
+      },
+      "blocks": [
+        {"type": "p", "text": "Mark quotes and interpretations differently, for example by putting your own thoughts in brackets."},
+        {"type": "p", "text": "When you can, bring a second person: one asks, one writes. Within an hour of each call, spend ten minutes listing the facts you heard and the questions that changed."}
+      ],
+      "action": "Rewrite one note from a past interview so it records behaviour instead of mood."
+    },
+    {
+      "id": "notes-to-decision",
+      "part": "After the call",
+      "title": "Turn notes into a decision",
+      "takeaway": "Put the facts side by side, look at frequency, cost, workarounds and commitments, then make the decision you planned.",
+      "source": "Handbook, Turn notes into a decision",
+      "case": {
+        "question": "Six of eight people described the problem, but nobody accepted a follow-up call. What do you conclude?",
+        "choices": [
+          {"text": "The problem is real and urgent. Start building.", "feedback": "People recognise the problem, but not one took a small costly step. That is a warning sign."},
+          {"text": "The problem exists but may not hurt enough. Find out what they spend on it today before deciding.", "feedback": "Right. Name the fact that would change your mind, and design the next calls to find it."}
+        ],
+        "answer": 1
+      },
+      "blocks": [
+        {"type": "p", "text": "Make a table with one row per person and one column per unknown. Patterns show quickly when facts sit side by side."},
+        {"type": "table", "headers": ["Look at", "Why it matters"], "rows": [
+          ["How often the problem happens and what each time costs", "Frequency times cost is the size of the pain"],
+          ["What people use and spend today", "The existing workaround is your real competition"],
+          ["Who said yes to a commitment", "The clearest sign the problem is worth paying to solve"]
+        ]},
+        {"type": "p", "text": "If the evidence is mixed, say so. Name the one fact that would change your mind and plan the next five calls to find it."}
+      ],
+      "worksheet": {
+        "prompt": "Write your decision.",
+        "template": "We decided:\n\nBecause (facts, not opinions):\n-\n-\n\nWhat would change our mind:\n"
+      }
+    },
+    {
+      "id": "common-mistakes",
+      "part": "After the call",
+      "title": "Five mistakes to avoid",
+      "takeaway": "Most bad interview research comes from talking to the wrong people, counting compliments, or never making the decision.",
+      "source": "Handbook, Common mistakes",
+      "blocks": [
+        {"type": "list", "items": [
+          "Interviewing friends and colleagues, who are the most polite people you know.",
+          "Counting compliments as validation.",
+          "Asking everyone different questions, so answers cannot be compared.",
+          "Talking to many segments at once and finding no pattern.",
+          "Stopping at \"interesting\" without making the decision you planned."
+        ]}
+      ],
+      "action": "Pick the mistake you are most likely to make, and write one rule for your next round that prevents it."
+    }
+  ]
+}

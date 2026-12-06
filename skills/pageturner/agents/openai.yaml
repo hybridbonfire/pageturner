@@ -1,0 +1,5 @@
+interface:
+  display_name: "Pageturner"
+  short_description: "Turn dull documents into guides people finish"
+  brand_color: "#1D4ED8"
+  default_prompt: "Use $pageturner to turn this document into an offline HTML guide I will actually finish."
